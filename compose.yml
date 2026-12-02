@@ -1,0 +1,16 @@
+services:
+  marp:
+    build: .
+    image: local/marp-cli:latest
+    init: true
+    user: root
+    # marp-cli 公式推奨の方法。entrypoint の gosu が MARP_USER に降格するので、
+    # 実行ユーザーの uid:gid を渡して出力ファイルをホスト所有にする。
+    # HOST_UID/HOST_GID は Makefile が id から渡す（直接実行時は 1000 にフォールバック）。
+    environment:
+      MARP_USER: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    ports:
+      - "18080:8080"
+    volumes:
+    - ./:/slides:rw
+    working_dir: /slides

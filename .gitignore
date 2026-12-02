@@ -1,0 +1,7 @@
+.env
+.venv/
+sandbox/
+node_modules/
+slide.pdf
+slide.html
+slide.pptx

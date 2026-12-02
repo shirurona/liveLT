@@ -1,0 +1,212 @@
+/* @theme custom */
+
+@import "default";
+
+:root {
+  --color-bg: #ffffff;
+  --color-primary: #1a1a1a;
+  --color-text: #3f3f3f;
+  --color-muted: #737373;
+  --color-accent: #e3729e;
+  --color-accent-strong: #c6537e;
+  --color-line: #d7dce0;
+  --color-soft: #fff7fa;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding: 58px 76px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 30px;
+  line-height: 1.52;
+}
+
+section:not(.top):not(.divider) {
+  justify-content: center;
+  padding: 126px 84px 64px;
+}
+
+section h1,
+section h2,
+section h3 {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+section h2 {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-line);
+  font-size: 1.42em;
+}
+
+section:not(.top):not(.divider) h2 {
+  position: absolute;
+  top: 48px;
+  right: 76px;
+  left: 76px;
+}
+
+section h3 {
+  display: flex;
+  align-items: center;
+  margin: 0.45em 0 0.55em;
+  font-size: 1.12em;
+}
+
+section h3::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+section:not(.top):not(.divider) > p,
+section:not(.top):not(.divider) > ul,
+section:not(.top):not(.divider) > ol,
+section:not(.top):not(.divider) > h3,
+section:not(.top):not(.divider) > blockquote {
+  align-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1060px;
+}
+
+section p,
+section ul,
+section ol {
+  margin-top: 0.38em;
+  margin-bottom: 0.38em;
+}
+
+section ul,
+section ol {
+  padding-left: 1.45em;
+}
+
+section li {
+  margin: 0.3em 0;
+}
+
+section li::marker {
+  color: var(--color-accent);
+}
+
+section strong {
+  color: var(--color-accent-strong);
+  font-weight: 700;
+}
+
+section:not(.top):not(.divider) > p:last-child {
+  margin-top: 1.05em;
+  color: var(--color-primary);
+  font-size: 1.08em;
+  line-height: 1.45;
+}
+
+section.top {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+section.top h1 {
+  margin: 0.25em 0 0.75em;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--color-accent);
+  font-size: 1.85em;
+}
+
+section.top h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-muted);
+  font-size: 1.05em;
+  font-weight: 400;
+}
+
+section.divider {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-primary);
+  font-size: 48px;
+  font-weight: 700;
+}
+
+section.divider p {
+  margin: 0;
+}
+
+section blockquote {
+  margin: 1.2em 0;
+  padding: 0.75em 1em;
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-soft);
+  color: var(--color-text);
+  font-size: 1.02em;
+}
+
+section table {
+  align-self: center;
+  width: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  font-size: 0.82em;
+}
+
+section tr,
+section th,
+section td {
+  background: transparent;
+}
+
+section tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+section th,
+section td {
+  padding: 0.5em 0.75em;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+section th {
+  border-bottom: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+section.compact {
+  font-size: 27px;
+}
+
+section.compact h2 {
+  top: 44px;
+}
+
+section::after {
+  content: attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total);
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+section.top::after {
+  display: none;
+}
